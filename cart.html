@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Cart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        My Cart
+    </div>
+
+    <div class="nav-links">
+        <a href="catalog.html">Products</a>
+    </div>
+
+</div>
+
+<div class="cart-container">
+
+    <h2>Cart Items</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="total">
+        Total : ₹0
+    </div>
+
+    <div class="checkout-btn">
+
+        <button onclick="checkout()">
+            Proceed To Checkout
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let cart = localStorage.getItem("cart");
+
+if(cart == null)
+{
+    cart = [];
+}
+else
+{
+    cart = JSON.parse(cart);
+}
+
+let cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+function displayCart()
+{
+
+    cartItems.innerHTML = "";
+
+    total = 0;
+
+    for(let i=0;i<cart.length;i++)
+    {
+
+        total = total + cart[i].price;
+
+        cartItems.innerHTML +=
+
+        `
+        <div class="cart-item">
+
+            <span>${cart[i].name}</span>
+
+            <span>₹${cart[i].price}</span>
+
+            <button onclick="removeItem(${i})">
+                Remove
+            </button>
+
+        </div>
+        `;
+
+    }
+
+    document.getElementById("total").innerHTML =
+    "Total : ₹" + total;
+
+}
+
+function removeItem(index)
+{
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+function checkout()
+{
+
+    if(cart.length == 0)
+    {
+        alert("Cart Is Empty");
+    }
+    else
+    {
+        alert("Order Placed Successfully");
+
+        localStorage.removeItem("cart");
+
+        window.location.reload();
+    }
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

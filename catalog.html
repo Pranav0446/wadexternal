@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Shopping Catalog</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        Shopping Cart
+    </div>
+
+    <div class="nav-links">
+        <a href="catalog.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+</div>
+
+<div class="products">
+
+    <div class="product">
+
+        <img src="https://via.placeholder.com/300x250">
+
+        <h3>Wireless Headphones</h3>
+
+        <p>₹1999</p>
+
+        <button onclick="addToCart('Wireless Headphones',1999)">
+            Add To Cart
+        </button>
+
+    </div>
+
+    <div class="product">
+
+        <img src="https://via.placeholder.com/300x250">
+
+        <h3>Smart Watch</h3>
+
+        <p>₹2999</p>
+
+        <button onclick="addToCart('Smart Watch',2999)">
+            Add To Cart
+        </button>
+
+    </div>
+
+    <div class="product">
+
+        <img src="https://via.placeholder.com/300x250">
+
+        <h3>Bluetooth Speaker</h3>
+
+        <p>₹1499</p>
+
+        <button onclick="addToCart('Bluetooth Speaker',1499)">
+            Add To Cart
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function addToCart(name,price)
+{
+
+    let cart = localStorage.getItem("cart");
+
+    if(cart == null)
+    {
+        cart = [];
+    }
+    else
+    {
+        cart = JSON.parse(cart);
+    }
+
+    let product = {
+        name : name,
+        price : price
+    };
+
+    cart.push(product);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    alert(name + " Added To Cart");
+
+}
+
+</script>
+
+</body>
+</html>
